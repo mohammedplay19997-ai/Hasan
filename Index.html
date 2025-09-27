@@ -1,0 +1,2990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KidsLearn - Interactive Learning Platform</title>
+    <style>
+        /* External CSS Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-item a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s;
+        }
+
+        .nav-item a:hover {
+            background: #ff6b6b;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Page Sections */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Home Page Styling */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: #ff6b6b;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Forms */
+        .auth-container {
+            max-width: 400px;
+            margin: 2rem auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #ff6b6b;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 20px;
+            height: fit-content;
+        }
+
+        .main-content {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 20px;
+        }
+
+        /* Games Grid */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .game-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .game-card:hover {
+            transform: scale(1.05);
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(45deg, #4CAF50, #8BC34A);
+            border-radius: 10px;
+            transition: width 0.3s;
+        }
+
+        /* Badge System */
+        .badges {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .badge {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* Points and Leaderboard Styles */
+        .points-header {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 1rem;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .points-box {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+        }
+
+        .streak-box {
+            background: linear-gradient(45deg, #4CAF50, #8BC34A);
+        }
+
+        .rank-box {
+            background: linear-gradient(45deg, #9C27B0, #E91E63);
+        }
+
+        .level-box {
+            background: linear-gradient(45deg, #2196F3, #03DAC6);
+        }
+
+        .leaderboard {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 20px;
+            margin-top: 2rem;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: transform 0.2s;
+        }
+
+        .leaderboard-item:hover {
+            transform: translateX(5px);
+        }
+
+        .rank-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin-right: 1rem;
+            min-width: 3rem;
+        }
+
+        .player-info {
+            flex-grow: 1;
+        }
+
+        .player-points {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #FFD700;
+        }
+
+        /* Quiz Styles */
+        .quiz-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 20px;
+            margin-top: 2rem;
+        }
+
+        .question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .options {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .option {
+            background: #f0f0f0;
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .option:hover {
+            background: #e0e0e0;
+        }
+
+        .option.selected {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 20px;
+            margin-top: 2rem;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .tab-btn.active {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        /* Data Table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .data-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+        }
+
+        .data-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* Profile Page Styles */
+        .profile-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+        }
+
+        /* Points Animation */
+        .points-animation {
+            position: fixed;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #FFD700;
+            z-index: 9999;
+            pointer-events: none;
+            animation: pointsFloat 2s ease-out forwards;
+        }
+
+        @keyframes pointsFloat {
+            0% {
+                opacity: 1;
+                transform: translateY(0px);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Error Messages */
+        .error {
+            color: #dc3545;
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        .success {
+            color: #28a745;
+            background: #d4edda;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #ff6b6b;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Game specific styles */
+        .memory-game {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            max-width: 400px;
+            margin: 2rem auto;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: #667eea;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .memory-card.flipped {
+            background: white;
+            transform: rotateY(180deg);
+        }
+
+        .word-game {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .word-display {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 2rem 0;
+            color: #ff6b6b;
+        }
+
+        .letter-input {
+            display: inline-flex;
+            gap: 0.5rem;
+            margin: 2rem 0;
+        }
+
+        .letter-box {
+            width: 3rem;
+            height: 3rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 1.5rem;
+            background: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showPage('home')">🌟 KidsLearn</a>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item"><a href="#" onclick="showPage('home')">Home</a></li>
+                <li class="nav-item"><a href="#" onclick="showPage('games')">Games</a></li>
+                <li class="nav-item"><a href="#" onclick="showPage('quiz')">Quiz</a></li>
+                <li class="nav-item"><a href="#" onclick="showPage('leaderboard')">Leaderboard</a></li>
+                <li class="nav-item"><a href="#" onclick="showPage('login')">Login</a></li>
+                <li class="nav-item"><a href="#" onclick="showPage('register')">Register</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <div class="hero">
+                <h1>Welcome to KidsLearn! 🚀</h1>
+                <p>Interactive learning platform for children ages 5-12</p>
+                <button class="btn" onclick="showPage('register')">Start Learning Today!</button>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🎮</div>
+                    <h3>Educational Games</h3>
+                    <p>Fun word, number, and memory games that make learning exciting!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Points & Rankings</h3>
+                    <p>Earn points, climb leaderboards, and compete with friends!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Progress Tracking</h3>
+                    <p>Parents can monitor their child's learning progress and achievements!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>Personalized Learning</h3>
+                    <p>Adaptive content based on your child's learning style and pace!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registration Page -->
+        <div id="register" class="page">
+            <div class="auth-container">
+                <h2 style="text-align: center; margin-bottom: 2rem; color: #ff6b6b;">Register New Account</h2>
+                <form id="registerForm" onsubmit="return registerUser(event);" novalidate>
+                    <div class="form-group">
+                        <label for="userType">Account Type: *</label>
+                        <select id="userType" name="userType" onchange="toggleRegistrationFields()">
+                            <option value="">-- Select Account Type --</option>
+                            <option value="child">Child (5-12 years)</option>
+                            <option value="parent">Parent/Guardian</option>
+                            <option value="admin">Administrator</option>
+                        </select>
+                        <div class="error" id="userTypeError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regFirstName">First Name: *</label>
+                        <input type="text" id="regFirstName" name="firstName" placeholder="Enter first name">
+                        <div class="error" id="firstNameError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regLastName">Last Name: *</label>
+                        <input type="text" id="regLastName" name="lastName" placeholder="Enter last name">
+                        <div class="error" id="lastNameError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regEmail">Email Address: *</label>
+                        <input type="email" id="regEmail" name="email" placeholder="Enter email address">
+                        <div class="error" id="emailError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regPassword">Password: * (minimum 6 characters)</label>
+                        <input type="password" id="regPassword" name="password" placeholder="Enter password">
+                        <div class="error" id="passwordError"></div>
+                    </div>
+
+                    <div class="form-group" id="childFields" style="display: none;">
+                        <label for="childAge">Child's Age: * (5-12 years)</label>
+                        <input type="number" id="childAge" name="age" min="5" max="12" placeholder="Age between 5-12">
+                        <div class="error" id="ageError"></div>
+                        
+                        <label for="parentEmail" style="margin-top: 1rem; display: block;">Parent's Email: *</label>
+                        <input type="email" id="parentEmail" name="parentEmail" placeholder="Parent's email address">
+                        <div class="error" id="parentEmailError"></div>
+                    </div>
+
+                    <div class="form-group" id="adminFields" style="display: none;">
+                        <label for="adminCode">Admin Verification Code: *</label>
+                        <input type="password" id="adminCode" name="adminCode" placeholder="Enter admin code: ADMIN2025">
+                        <small style="color: #666;">Use: ADMIN2025</small>
+                        <div class="error" id="adminCodeError"></div>
+                    </div>
+
+                    <button type="submit" class="btn" style="margin-top: 1rem;">Create Account</button>
+                </form>
+
+                <p style="text-align: center; margin-top: 1rem;">
+                    Already have an account? <a href="#" onclick="showPage('login')" style="color: #ff6b6b; text-decoration: none;">Login here</a>
+                </p>
+                
+                <div style="margin-top: 2rem; padding: 1rem; background: #e8f4f8; border-radius: 10px; font-size: 0.9rem;">
+                    <strong>Demo Account Information:</strong><br>
+                    • Child: child@demo.com / demo123<br>
+                    • Parent: parent@demo.com / parent123<br>
+                    • Admin: admin@demo.com / admin123
+                    
+                    <div style="margin-top: 1rem;">
+                        <strong>Test Child Account Creation:</strong><br>
+                        <button onclick="fillChildDemo()" style="margin: 0.25rem; padding: 0.5rem; background: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer;">Fill Child Demo Data</button>
+                        <button onclick="testDirectRegistration()" style="margin: 0.25rem; padding: 0.5rem; background: #FF5722; color: white; border: none; border-radius: 5px; cursor: pointer;">TEST: Direct Registration</button>
+                        <small style="display: block; margin-top: 0.5rem; color: #666;">First button fills form, second button creates account directly</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Page -->
+        <div id="login" class="page">
+            <div class="auth-container">
+                <h2 style="text-align: center; margin-bottom: 2rem; color: #ff6b6b;">Login to KidsLearn</h2>
+                <form id="loginForm" onsubmit="loginUser(event)">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address:</label>
+                        <input type="email" id="loginEmail" name="email" required placeholder="Enter your email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Password:</label>
+                        <input type="password" id="loginPassword" name="password" required placeholder="Enter your password">
+                    </div>
+
+                    <button type="submit" class="btn">Login to Account</button>
+                </form>
+
+                <p style="text-align: center; margin-top: 1rem;">
+                    Don't have an account? <a href="#" onclick="showPage('register')" style="color: #ff6b6b; text-decoration: none;">Register here</a>
+                </p>
+                
+                <div style="margin-top: 2rem; padding: 1rem; background: #e8f4f8; border-radius: 10px; font-size: 0.9rem;">
+                    <strong>Demo Accounts - Try these:</strong><br>
+                    <button onclick="quickLogin('child')" style="margin: 0.25rem; padding: 0.5rem; background: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer;">Child Demo</button>
+                    <button onclick="quickLogin('parent')" style="margin: 0.25rem; padding: 0.5rem; background: #2196F3; color: white; border: none; border-radius: 5px; cursor: pointer;">Parent Demo</button>
+                    <button onclick="quickLogin('admin')" style="margin: 0.25rem; padding: 0.5rem; background: #FF9800; color: white; border: none; border-radius: 5px; cursor: pointer;">Admin Demo</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profile" class="page">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-avatar" id="profileAvatar">👤</div>
+                    <h2 id="profileName">User Profile</h2>
+                    <p id="profileEmail">user@example.com</p>
+                </div>
+                
+                <div id="profileContent">
+                    <!-- Profile content will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard" class="page">
+            <div class="dashboard">
+                <div class="sidebar">
+                    <h3>Welcome back, <span id="userName">Student</span>! 👋</h3>
+                    <div class="progress-bar">
+                        <div class="progress" id="userProgress" style="width: 65%;"></div>
+                    </div>
+                    <p>Learning Progress: <span id="progressText">65%</span></p>
+                    
+                    <h4 style="margin-top: 2rem;">Your Badges 🏆</h4>
+                    <div class="badges" id="userBadges">
+                        <span class="badge">Math Master</span>
+                        <span class="badge">Word Wizard</span>
+                        <span class="badge">Memory Champion</span>
+                    </div>
+
+                    <h4 style="margin-top: 2rem;">Quick Stats 📈</h4>
+                    <ul style="margin-top: 1rem;">
+                        <li>Games Played: <span id="gamesPlayed">15</span></li>
+                        <li>Quizzes Completed: <span id="quizzesCompleted">8</span></li>
+                        <li>Total Points: <span id="totalPoints">450</span></li>
+                    </ul>
+                </div>
+
+                <div class="main-content">
+                    <h2>Your Learning Dashboard</h2>
+                    <p>Continue your learning journey with personalized content!</p>
+                    
+                    <div class="games-grid">
+                        <div class="game-card" onclick="showPage('games')">
+                            <h3>🎯 Continue Games</h3>
+                            <p>Play educational games</p>
+                        </div>
+                        <div class="game-card" onclick="showPage('quiz')">
+                            <h3>📝 Take Quiz</h3>
+                            <p>Test your knowledge</p>
+                        </div>
+                        <div class="game-card" onclick="showPage('profile')">
+                            <h3>👤 My Profile</h3>
+                            <p>View your progress</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Games Page with Interactive Points System -->
+        <div id="games" class="page">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #ff6b6b;">Educational Games 🎮</h2>
+            
+            <!-- Points Header -->
+            <div class="points-header">
+                <div class="stats-grid">
+                    <div class="stat-box points-box">
+                        <div style="font-size: 1.8rem;" id="displayPoints">0</div>
+                        <div>Total Points</div>
+                    </div>
+                    <div class="stat-box streak-box">
+                        <div style="font-size: 1.8rem;" id="displayStreak">0</div>
+                        <div>Win Streak</div>
+                    </div>
+                    <div class="stat-box rank-box">
+                        <div style="font-size: 1.8rem;" id="displayRank">#-</div>
+                        <div>Your Rank</div>
+                    </div>
+                    <div class="stat-box level-box">
+                        <div style="font-size: 1.8rem;" id="displayLevel">1</div>
+                        <div>Level</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="games-grid">
+                <div class="game-card" onclick="startWordGame()">
+                    <h3>🔤 Word Challenge</h3>
+                    <p>Spell words correctly to earn points!</p>
+                    <small>+10 points per word</small>
+                </div>
+                <div class="game-card" onclick="startMemoryGame()">
+                    <h3>🧠 Memory Game</h3>
+                    <p>Match pairs and boost your memory!</p>
+                    <small>+5 points per match</small>
+                </div>
+                <div class="game-card" onclick="startMathGame()">
+                    <h3>🔢 Math Adventure</h3>
+                    <p>Solve math problems and level up!</p>
+                    <small>+15 points per problem</small>
+                </div>
+                <div class="game-card" onclick="startReadingGame()">
+                    <h3>📚 Reading Quest</h3>
+                    <p>Read stories and answer questions!</p>
+                    <small>+20 points per story</small>
+                </div>
+            </div>
+
+            <!-- Game Area -->
+            <div id="gameArea" style="display: none;">
+                <div id="wordGame" class="word-game" style="display: none;">
+                    <h3>Word Challenge</h3>
+                    <div class="word-display" id="wordDisplay">APPLE</div>
+                    <div class="letter-input" id="letterInput"></div>
+                    <button class="btn" onclick="checkWord()">Check Answer</button>
+                    <div id="wordResult" style="margin-top: 1rem;"></div>
+                    <div style="margin-top: 1rem;">
+                        <button class="btn" onclick="nextWord()" id="nextWordBtn" style="display: none;">Next Word</button>
+                    </div>
+                </div>
+
+                <div id="memoryGame" style="display: none;">
+                    <h3>Memory Game - Find the Pairs!</h3>
+                    <div class="memory-game" id="memoryGrid"></div>
+                    <div style="text-align: center; margin-top: 1rem;">
+                        <p>Matches: <span id="matches">0</span> | Attempts: <span id="attempts">0</span> | Points: <span id="memoryPoints">0</span></p>
+                    </div>
+                </div>
+
+                <div id="mathGame" class="word-game" style="display: none;">
+                    <h3>Math Adventure - Solve the Problem!</h3>
+                    <div class="word-display" id="mathProblem">5 + 3 = ?</div>
+                    <div style="margin: 2rem 0;">
+                        <input type="number" id="mathAnswer" class="letter-box" style="width: 8rem; height: 3rem; text-align: center; font-size: 1.5rem;" placeholder="Answer">
+                    </div>
+                    <button class="btn" onclick="checkMathAnswer()">Check Answer</button>
+                    <div id="mathResult" style="margin-top: 1rem;"></div>
+                    <div style="margin-top: 2rem;">
+                        <p>Math Points: <span id="mathPoints">0</span> | Level: <span id="mathLevel">1</span></p>
+                    </div>
+                </div>
+
+                <div id="readingGame" class="word-game" style="display: none;">
+                    <h3>Reading Quest - Answer the Questions!</h3>
+                    <div id="readingStory" style="background: #f0f8ff; padding: 2rem; border-radius: 15px; margin: 2rem 0; text-align: left; line-height: 1.6;">
+                        <h4 style="color: #ff6b6b; margin-bottom: 1rem;">The Little Cat's Adventure</h4>
+                        <p>Once upon a time, there was a little orange cat named Mimi. Mimi loved to explore the garden behind her house. One sunny morning, she discovered a small blue butterfly sitting on a red flower.</p>
+                    </div>
+                    <div id="readingQuestion" style="background: #fff3cd; padding: 1rem; border-radius: 10px; margin-bottom: 1rem;">
+                        <h4>Question: What color was the cat?</h4>
+                    </div>
+                    <div class="options" id="readingOptions">
+                        <div class="option" onclick="selectReadingAnswer(0, this)">White</div>
+                        <div class="option" onclick="selectReadingAnswer(1, this)">Orange</div>
+                        <div class="option" onclick="selectReadingAnswer(2, this)">Black</div>
+                        <div class="option" onclick="selectReadingAnswer(3, this)">Gray</div>
+                    </div>
+                    <div id="readingResult" style="margin-top: 1rem;"></div>
+                    <div style="margin-top: 2rem;">
+                        <p>Reading Points: <span id="readingPoints">0</span></p>
+                    </div>
+                </div>
+
+                <button class="btn" onclick="hideGame()" style="margin-top: 2rem;">Back to Games</button>
+            </div>
+        </div>
+
+        <!-- Quiz Page -->
+        <div id="quiz" class="page">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #ff6b6b;">Learning Quiz 📝</h2>
+            
+            <div class="quiz-container">
+                <div id="quizStart">
+                    <h3>Choose a Quiz Topic:</h3>
+                    <div class="games-grid" style="margin-top: 2rem;">
+                        <div class="game-card" onclick="startQuiz('math')">
+                            <h4>🔢 Math Quiz</h4>
+                            <p>Test your math skills</p>
+                        </div>
+                        <div class="game-card" onclick="startQuiz('reading')">
+                            <h4>📖 Reading Quiz</h4>
+                            <p>Reading comprehension</p>
+                        </div>
+                        <div class="game-card" onclick="startQuiz('science')">
+                            <h4>🔬 Science Quiz</h4>
+                            <p>Fun science questions</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="quizArea" style="display: none;">
+                    <div class="question" id="questionText"></div>
+                    <div class="options" id="optionsContainer"></div>
+                    <button class="btn" id="nextBtn" onclick="nextQuestion()" style="display: none;">Next Question</button>
+                    <div id="quizResult" style="margin-top: 2rem;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leaderboard Page -->
+        <div id="leaderboard" class="page">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #ff6b6b;">Leaderboard 🏆</h2>
+            
+            <div class="leaderboard">
+                <h3 style="text-align: center; margin-bottom: 2rem;">Top Players</h3>
+                <div id="leaderboardList">
+                    <!-- Leaderboard items will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Parent Dashboard -->
+        <div id="parentDashboard" class="page">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #ff6b6b;">Parent Dashboard 👨‍👩‍👧</h2>
+            
+            <div class="dashboard">
+                <div class="sidebar">
+                    <h3>👶 Child Selection</h3>
+                    <select id="childSelector" onchange="loadChildProgress()" style="width: 100%; padding: 0.8rem; border: 2px solid #ddd; border-radius: 10px; margin-bottom: 1rem;">
+                        <option value="">Loading children...</option>
+                    </select>
+                    
+                    <h4 style="margin: 1rem 0 0.5rem 0;">📊 Progress Overview</h4>
+                    <div class="progress-bar" style="margin-top: 1rem;">
+                        <div class="progress" style="width: 0%;"></div>
+                    </div>
+                    <p>No child selected</p>
+                    
+                    <div style="margin-top: 2rem; padding: 1rem; background: rgba(255,255,255,0.7); border-radius: 10px;">
+                        <h4 style="margin-bottom: 1rem;">🔒 Parental Controls</h4>
+                        <p style="font-size: 0.9rem; color: #666;">Select a child above to access monitoring tools, set study goals, and view detailed progress reports.</p>
+                    </div>
+                    
+                    <div style="margin-top: 1rem;">
+                        <button class="btn" onclick="showPage('register')" style="font-size: 0.9rem; padding: 0.6rem;">Add New Child</button>
+                    </div>
+                </div>
+
+                <div class="main-content">
+                    <h3>Learning Insights & Reports</h3>
+                    <div style="text-align: center; padding: 2rem; color: #666;">
+                        <p>Select a child from the sidebar to view their detailed learning progress and analytics.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Panel -->
+        <div id="adminPanel" class="page">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #ff6b6b;">Admin Panel 👨‍💼</h2>
+            
+            <div class="admin-panel">
+                <div class="admin-tabs">
+                    <button class="tab-btn active" onclick="showAdminTab('users')">Manage Users</button>
+                    <button class="tab-btn" onclick="showAdminTab('content')">Manage Content</button>
+                    <button class="tab-btn" onclick="showAdminTab('reports')">Reports</button>
+                    <button class="tab-btn" onclick="showAdminTab('database')">Database</button>
+                </div>
+
+                <div id="adminUsers" class="admin-content">
+                    <h3>User Management</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Type</th>
+                                <th>Points</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userTableBody">
+                            <!-- Users will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="adminContent" class="admin-content" style="display: none;">
+                    <h3>Content Management</h3>
+                    <form id="contentForm">
+                        <div class="form-group">
+                            <label>Content Type:</label>
+                            <select name="contentType">
+                                <option value="game">Game</option>
+                                <option value="quiz">Quiz</option>
+                                <option value="lesson">Lesson</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Title:</label>
+                            <input type="text" name="contentTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Description:</label>
+                            <textarea name="contentDesc" rows="3" style="width: 100%; padding: 0.8rem; border-radius: 10px; border: 2px solid #ddd;"></textarea>
+                        </div>
+                        <button type="submit" class="btn">Add Content</button>
+                    </form>
+                </div>
+
+                <div id="adminReports" class="admin-content" style="display: none;">
+                    <h3>System Reports</h3>
+                    <div class="features">
+                        <div class="feature-card">
+                            <h4>📊 User Statistics</h4>
+                            <p>Total Users: <span id="totalUsers">127</span></p>
+                            <p>Active Today: <span id="activeUsers">23</span></p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>🎮 Game Statistics</h4>
+                            <p>Games Played Today: <span id="gamesPlayedToday">156</span></p>
+                            <p>Avg. Session Time: 12 minutes</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="adminDatabase" class="admin-content" style="display: none;">
+                    <h3>Database Operations</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                        <button class="btn" onclick="exportData()">Export Data</button>
+                        <button class="btn" onclick="backupDatabase()">Backup Database</button>
+                        <button class="btn" onclick="clearTempData()">Clear Temp Data</button>
+                        <button class="btn" onclick="generateReport()">Generate Report</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== ENHANCED DATA PERSISTENCE SYSTEM =====
+        
+        // Enhanced localStorage-based database system
+        let database = {
+            users: [],
+            games: [],
+            quizzes: [],
+            gameResults: [],
+            quizResults: [],
+            leaderboard: []
+        };
+
+        // Current user session
+        let currentUser = null;
+        let gameState = {
+            currentGame: null,
+            gameData: {},
+            pointsEarned: 0
+        };
+
+        // ===== PERSISTENT DATA FUNCTIONS =====
+        
+        function saveToLocalStorage() {
+            try {
+                const dataToSave = {
+                    database: database,
+                    currentUser: currentUser,
+                    gameState: gameState,
+                    timestamp: new Date().toISOString(),
+                    version: '1.0'
+                };
+                
+                localStorage.setItem('kidslearn_data', JSON.stringify(dataToSave));
+                localStorage.setItem('kidslearn_backup', JSON.stringify(dataToSave));
+                console.log('✅ Data saved to localStorage successfully');
+                return true;
+            } catch (error) {
+                console.error('❌ Error saving to localStorage:', error);
+                return false;
+            }
+        }
+
+        function loadFromLocalStorage() {
+            try {
+                const savedData = localStorage.getItem('kidslearn_data');
+                if (savedData) {
+                    const parsedData = JSON.parse(savedData);
+                    
+                    if (parsedData.database) database = parsedData.database;
+                    if (parsedData.currentUser) currentUser = parsedData.currentUser;
+                    if (parsedData.gameState) gameState = parsedData.gameState;
+                    
+                    console.log('✅ Data loaded from localStorage successfully');
+                    console.log('📊 Users loaded:', database.users.length);
+                    return true;
+                }
+            } catch (error) {
+                console.error('❌ Error loading from localStorage:', error);
+                // Try backup
+                const backupData = localStorage.getItem('kidslearn_backup');
+                if (backupData) {
+                    const parsedBackup = JSON.parse(backupData);
+                    if (parsedBackup.database) database = parsedBackup.database;
+                    console.log('🔄 Loaded from backup successfully');
+                }
+            }
+            return false;
+        }
+
+        // Auto-save every 30 seconds
+        setInterval(() => {
+            if (database.users.length > 0) {
+                saveToLocalStorage();
+            }
+        }, 30000);
+
+        // Save before page closes
+        window.addEventListener('beforeunload', function(e) {
+            saveToLocalStorage();
+        });
+
+        // ===== ENHANCED POINTS AND RANKING SYSTEM =====
+        
+        function addPoints(points, source = 'game') {
+            if (!currentUser) {
+                alert('Please log in to earn points!');
+                return false;
+            }
+
+            // Find user in database and update
+            const userIndex = database.users.findIndex(u => u.id === currentUser.id);
+            if (userIndex !== -1) {
+                // Add points
+                database.users[userIndex].totalPoints = (database.users[userIndex].totalPoints || 0) + points;
+                database.users[userIndex].gamesPlayed = (database.users[userIndex].gamesPlayed || 0) + 1;
+                
+                // Update streak
+                const today = new Date().toDateString();
+                const lastPlayDate = database.users[userIndex].lastPlayDate;
+                
+                if (lastPlayDate === today) {
+                    // Same day, maintain streak
+                } else if (lastPlayDate === new Date(Date.now() - 86400000).toDateString()) {
+                    // Yesterday, increment streak
+                    database.users[userIndex].streak = (database.users[userIndex].streak || 0) + 1;
+                } else {
+                    // Reset streak
+                    database.users[userIndex].streak = 1;
+                }
+                database.users[userIndex].lastPlayDate = today;
+                
+                // Calculate level (100 points per level)
+                database.users[userIndex].level = Math.floor(database.users[userIndex].totalPoints / 100) + 1;
+                
+                // Update progress
+                const baseProgress = Math.min(database.users[userIndex].gamesPlayed * 5, 100);
+                database.users[userIndex].progress = Math.max(database.users[userIndex].progress || 0, baseProgress);
+                
+                // Check for new badges
+                checkAndAwardBadges(database.users[userIndex]);
+                
+                // Update current user
+                currentUser = database.users[userIndex];
+                
+                // Save to localStorage
+                saveToLocalStorage();
+                
+                // Update displays
+                updatePointsDisplay();
+                updateLeaderboard();
+                showPointsAnimation(points);
+                
+                console.log(`🎉 Added ${points} points! Total: ${currentUser.totalPoints}`);
+                return true;
+            }
+            return false;
+        }
+
+        function checkAndAwardBadges(user) {
+            if (!user.badges) user.badges = [];
+            
+            const newBadges = [];
+            
+            // Points badges
+            if (user.totalPoints >= 100 && !user.badges.includes('🌟 100 Points')) {
+                user.badges.push('🌟 100 Points');
+                newBadges.push('🌟 100 Points');
+            }
+            if (user.totalPoints >= 500 && !user.badges.includes('⭐ 500 Points')) {
+                user.badges.push('⭐ 500 Points');
+                newBadges.push('⭐ 500 Points');
+            }
+            if (user.totalPoints >= 1000 && !user.badges.includes('🏆 1000 Points')) {
+                user.badges.push('🏆 1000 Points');
+                newBadges.push('🏆 1000 Points');
+            }
+            
+            // Game badges
+            if (user.gamesPlayed >= 10 && !user.badges.includes('🎮 Game Master')) {
+                user.badges.push('🎮 Game Master');
+                newBadges.push('🎮 Game Master');
+            }
+            
+            // Streak badges
+            if (user.streak >= 3 && !user.badges.includes('🔥 3-Day Streak')) {
+                user.badges.push('🔥 3-Day Streak');
+                newBadges.push('🔥 3-Day Streak');
+            }
+            if (user.streak >= 7 && !user.badges.includes('⚡ Week Warrior')) {
+                user.badges.push('⚡ Week Warrior');
+                newBadges.push('⚡ Week Warrior');
+            }
+            
+            // Level badges
+            if (user.level >= 5 && !user.badges.includes('🚀 Level 5')) {
+                user.badges.push('🚀 Level 5');
+                newBadges.push('🚀 Level 5');
+            }
+            
+            // Show new badges
+            newBadges.forEach(badge => {
+                setTimeout(() => alert(`🎉 New Badge Earned: ${badge}!`), 500);
+            });
+        }
+
+        function showPointsAnimation(points) {
+            const animation = document.createElement('div');
+            animation.className = 'points-animation';
+            animation.textContent = `+${points} points! 🎉`;
+            animation.style.left = '50%';
+            animation.style.top = '40%';
+            animation.style.transform = 'translate(-50%, -50%)';
+            
+            document.body.appendChild(animation);
+            
+            setTimeout(() => {
+                if (document.body.contains(animation)) {
+                    document.body.removeChild(animation);
+                }
+            }, 2000);
+        }
+
+        function updatePointsDisplay() {
+            if (!currentUser) {
+                document.getElementById('displayPoints').textContent = '0';
+                document.getElementById('displayStreak').textContent = '0';
+                document.getElementById('displayRank').textContent = '#-';
+                document.getElementById('displayLevel').textContent = '1';
+                return;
+            }
+
+            document.getElementById('displayPoints').textContent = currentUser.totalPoints || 0;
+            document.getElementById('displayStreak').textContent = currentUser.streak || 0;
+            document.getElementById('displayLevel').textContent = currentUser.level || 1;
+            
+            // Calculate and display rank
+            const childUsers = database.users.filter(u => u.type === 'child' && u.totalPoints > 0);
+            childUsers.sort((a, b) => (b.totalPoints || 0) - (a.totalPoints || 0));
+            const rank = childUsers.findIndex(u => u.id === currentUser.id) + 1;
+            document.getElementById('displayRank').textContent = rank > 0 ? `#${rank}` : '#-';
+        }
+
+        function updateLeaderboard() {
+            const childUsers = database.users.filter(u => u.type === 'child' && (u.totalPoints || 0) > 0);
+            childUsers.sort((a, b) => (b.totalPoints || 0) - (a.totalPoints || 0));
+            
+            const leaderboardList = document.getElementById('leaderboardList');
+            if (leaderboardList) {
+                leaderboardList.innerHTML = '';
+                
+                childUsers.slice(0, 10).forEach((user, index) => {
+                    const item = document.createElement('div');
+                    item.className = 'leaderboard-item';
+                    
+                    let rankIcon = '🏆';
+                    if (index === 1) rankIcon = '🥈';
+                    else if (index === 2) rankIcon = '🥉';
+                    else if (index > 2) rankIcon = '⭐';
+                    
+                    const isCurrentUser = currentUser && user.id === currentUser.id;
+                    
+                    item.innerHTML = `
+                        <div class="rank-number">${rankIcon} #${index + 1}</div>
+                        <div class="player-info">
+                            <div style="font-weight: bold; ${isCurrentUser ? 'color: #ff6b6b;' : ''}">${user.firstName} ${user.lastName} ${isCurrentUser ? '(You)' : ''}</div>
+                            <div style="font-size: 0.9rem; color: #666;">Level ${user.level || 1} • ${user.gamesPlayed || 0} games</div>
+                        </div>
+                        <div class="player-points">${user.totalPoints || 0} pts</div>
+                    `;
+                    
+                    if (isCurrentUser) {
+                        item.style.background = 'rgba(255, 107, 107, 0.1)';
+                        item.style.border = '2px solid #ff6b6b';
+                    }
+                    
+                    leaderboardList.appendChild(item);
+                });
+                
+                if (childUsers.length === 0) {
+                    leaderboardList.innerHTML = '<p style="text-align: center; color: #666;">No players yet. Start playing games to see rankings!</p>';
+                }
+            }
+        }
+
+        // ===== ENHANCED GAME FUNCTIONS WITH POINTS =====
+        
+        function startWordGame() {
+            showGame('wordGame');
+            const words = ['APPLE', 'HOUSE', 'HAPPY', 'WATER', 'SMILE', 'LEARN', 'BRAVE', 'CLEAN', 'TIGER', 'SPACE'];
+            const currentWord = words[Math.floor(Math.random() * words.length)];
+            
+            document.getElementById('wordDisplay').textContent = currentWord;
+            
+            const letterInput = document.getElementById('letterInput');
+            letterInput.innerHTML = '';
+            
+            for (let i = 0; i < currentWord.length; i++) {
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'letter-box';
+                input.maxLength = 1;
+                input.dataset.index = i;
+                letterInput.appendChild(input);
+                
+                input.addEventListener('input', function() {
+                    if (this.value && i < currentWord.length - 1) {
+                        letterInput.children[i + 1].focus();
+                    }
+                });
+            }
+            
+            letterInput.children[0].focus();
+            
+            gameState.currentGame = 'word';
+            gameState.gameData.currentWord = currentWord;
+        }
+
+        function checkWord() {
+            const currentWord = gameState.gameData.currentWord;
+            const inputs = document.querySelectorAll('#letterInput input');
+            let userWord = '';
+            
+            inputs.forEach(input => userWord += input.value.toUpperCase());
+            
+            const resultDiv = document.getElementById('wordResult');
+            
+            if (userWord === currentWord) {
+                resultDiv.innerHTML = '<div class="success">🎉 Correct! You earned 10 points!</div>';
+                addPoints(10, 'word-game');
+                document.getElementById('nextWordBtn').style.display = 'block';
+            } else {
+                resultDiv.innerHTML = '<div class="error">❌ Try again! The correct spelling is: ' + currentWord + '</div>';
+            }
+        }
+
+        function nextWord() {
+            document.getElementById('wordResult').innerHTML = '';
+            document.getElementById('nextWordBtn').style.display = 'none';
+            startWordGame();
+        }
+
+        function startMemoryGame() {
+            showGame('memoryGame');
+            const symbols = ['🐶', '🐱', '🐸', '🐙', '🦋', '🐝', '🐞', '🐢'];
+            const cards = [...symbols, ...symbols].sort(() => Math.random() - 0.5);
+            
+            const grid = document.getElementById('memoryGrid');
+            grid.innerHTML = '';
+            
+            gameState.currentGame = 'memory';
+            gameState.gameData = {
+                cards: cards,
+                flipped: [],
+                matches: 0,
+                attempts: 0
+            };
+            
+            cards.forEach((symbol, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.symbol = symbol;
+                card.dataset.index = index;
+                card.textContent = '?';
+                card.addEventListener('click', flipCard);
+                grid.appendChild(card);
+            });
+            
+            updateMemoryStats();
+        }
+
+        function flipCard(e) {
+            const card = e.target;
+            const gameData = gameState.gameData;
+            
+            if (card.classList.contains('flipped') || gameData.flipped.length === 2) return;
+            
+            card.classList.add('flipped');
+            card.textContent = card.dataset.symbol;
+            gameData.flipped.push(card);
+            
+            if (gameData.flipped.length === 2) {
+                gameData.attempts++;
+                
+                setTimeout(() => {
+                    if (gameData.flipped[0].dataset.symbol === gameData.flipped[1].dataset.symbol) {
+                        // Match found!
+                        gameData.matches++;
+                        addPoints(5, 'memory-game');
+                        gameData.flipped = [];
+                        
+                        if (gameData.matches === 8) {
+                            setTimeout(() => {
+                                alert('🎉 Congratulations! You completed the memory game!');
+                                addPoints(20, 'memory-completion-bonus');
+                            }, 500);
+                        }
+                    } else {
+                        // No match
+                        gameData.flipped.forEach(card => {
+                            card.classList.remove('flipped');
+                            card.textContent = '?';
+                        });
+                        gameData.flipped = [];
+                    }
+                    updateMemoryStats();
+                }, 1000);
+            }
+        }
+
+        function updateMemoryStats() {
+            const gameData = gameState.gameData;
+            document.getElementById('matches').textContent = gameData.matches || 0;
+            document.getElementById('attempts').textContent = gameData.attempts || 0;
+            document.getElementById('memoryPoints').textContent = (gameData.matches || 0) * 5;
+        }
+
+        function startMathGame() {
+            showGame('mathGame');
+            generateMathProblem();
+            
+            gameState.currentGame = 'math';
+            if (!gameState.gameData.mathPoints) gameState.gameData.mathPoints = 0;
+            if (!gameState.gameData.mathLevel) gameState.gameData.mathLevel = 1;
+        }
+
+        function generateMathProblem() {
+            const level = gameState.gameData.mathLevel || 1;
+            let num1, num2, operator, answer;
+            
+            if (level <= 2) {
+                num1 = Math.floor(Math.random() * 10) + 1;
+                num2 = Math.floor(Math.random() * 10) + 1;
+                operator = Math.random() < 0.5 ? '+' : '-';
+            } else {
+                num1 = Math.floor(Math.random() * 12) + 1;
+                num2 = Math.floor(Math.random() * 12) + 1;
+                operator = '*';
+            }
+            
+            if (operator === '-' && num2 > num1) [num1, num2] = [num2, num1];
+            
+            switch (operator) {
+                case '+': answer = num1 + num2; break;
+                case '-': answer = num1 - num2; break;
+                case '*': answer = num1 * num2; break;
+            }
+            
+            document.getElementById('mathProblem').textContent = `${num1} ${operator} ${num2} = ?`;
+            document.getElementById('mathAnswer').value = '';
+            document.getElementById('mathAnswer').focus();
+            
+            gameState.gameData.currentAnswer = answer;
+        }
+
+        function checkMathAnswer() {
+            const userAnswer = parseInt(document.getElementById('mathAnswer').value);
+            const correctAnswer = gameState.gameData.currentAnswer;
+            const resultDiv = document.getElementById('mathResult');
+            
+            if (userAnswer === correctAnswer) {
+                resultDiv.innerHTML = '<div class="success">🎉 Correct! +15 points!</div>';
+                addPoints(15, 'math-game');
+                gameState.gameData.mathPoints += 15;
+                
+                // Level up every 75 points (5 correct answers)
+                if (gameState.gameData.mathPoints % 75 === 0) {
+                    gameState.gameData.mathLevel++;
+                    resultDiv.innerHTML += '<div class="success">🎊 Level Up! Now at Level ' + gameState.gameData.mathLevel + '</div>';
+                }
+                
+                updateMathStats();
+                setTimeout(generateMathProblem, 2000);
+            } else {
+                resultDiv.innerHTML = '<div class="error">❌ Try again! The answer is ' + correctAnswer + '</div>';
+                setTimeout(generateMathProblem, 2000);
+            }
+        }
+
+        function updateMathStats() {
+            document.getElementById('mathPoints').textContent = gameState.gameData.mathPoints || 0;
+            document.getElementById('mathLevel').textContent = gameState.gameData.mathLevel || 1;
+        }
+
+        function startReadingGame() {
+            showGame('readingGame');
+            
+            gameState.currentGame = 'reading';
+            gameState.gameData = {
+                questions: [
+                    {q: "What color was the cat?", options: ["White", "Orange", "Black", "Gray"], correct: 1},
+                    {q: "What did the cat find?", options: ["A dog", "A butterfly", "A bird", "A flower"], correct: 1},
+                    {q: "Where did Mimi live?", options: ["In the city", "Near a garden", "By the sea", "In the forest"], correct: 1}
+                ],
+                currentQuestion: 0,
+                score: 0
+            };
+            
+            displayReadingQuestion();
+        }
+
+        function displayReadingQuestion() {
+            const gameData = gameState.gameData;
+            if (gameData.currentQuestion >= gameData.questions.length) {
+                showReadingResults();
+                return;
+            }
+            
+            const question = gameData.questions[gameData.currentQuestion];
+            document.getElementById('readingQuestion').innerHTML = `<h4>Question ${gameData.currentQuestion + 1}: ${question.q}</h4>`;
+            
+            const optionsDiv = document.getElementById('readingOptions');
+            optionsDiv.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.textContent = option;
+                optionDiv.onclick = () => selectReadingAnswer(index, optionDiv);
+                optionsDiv.appendChild(optionDiv);
+            });
+            
+            document.getElementById('readingResult').innerHTML = '';
+        }
+
+        function selectReadingAnswer(selectedIndex, optionElement) {
+            const gameData = gameState.gameData;
+            const question = gameData.questions[gameData.currentQuestion];
+            
+            // Disable all options
+            document.querySelectorAll('#readingOptions .option').forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+            
+            if (selectedIndex === question.correct) {
+                gameData.score++;
+                optionElement.style.background = '#4CAF50';
+                optionElement.style.color = 'white';
+                document.getElementById('readingResult').innerHTML = '<div class="success">🎉 Correct! +20 points!</div>';
+                addPoints(20, 'reading-game');
+            } else {
+                optionElement.style.background = '#f44336';
+                optionElement.style.color = 'white';
+                // Show correct answer
+                document.querySelectorAll('#readingOptions .option')[question.correct].style.background = '#4CAF50';
+                document.querySelectorAll('#readingOptions .option')[question.correct].style.color = 'white';
+                document.getElementById('readingResult').innerHTML = '<div class="error">❌ Try again next time!</div>';
+            }
+            
+            document.getElementById('readingPoints').textContent = gameData.score * 20;
+            
+            setTimeout(() => {
+                gameData.currentQuestion++;
+                displayReadingQuestion();
+            }, 2000);
+        }
+
+        function showReadingResults() {
+            const gameData = gameState.gameData;
+            const percentage = Math.round((gameData.score / gameData.questions.length) * 100);
+            
+            document.getElementById('readingQuestion').innerHTML = `<h3>Reading Quest Complete! 📖</h3>`;
+            document.getElementById('readingOptions').innerHTML = '';
+            document.getElementById('readingResult').innerHTML = `
+                <div style="text-align: center; padding: 2rem; background: rgba(255,255,255,0.9); border-radius: 15px;">
+                    <h4>Your Reading Score</h4>
+                    <p style="font-size: 1.5rem; margin: 1rem 0;">Score: ${gameData.score}/${gameData.questions.length} (${percentage}%)</p>
+                    <p style="margin-bottom: 2rem;">${percentage >= 75 ? 'Excellent reading! 📚🌟' : 'Keep reading to improve! 📖'}</p>
+                </div>
+            `;
+            
+            // Completion bonus
+            if (percentage >= 75) {
+                addPoints(30, 'reading-bonus');
+            }
+        }
+
+        // ===== QUIZ SYSTEM WITH POINTS =====
+        
+        let currentQuiz = null;
+        let currentQuestionIndex = 0;
+        let quizScore = 0;
+
+        function startQuiz(topic) {
+            const quizData = {
+                math: {
+                    questions: [
+                        {q: "What is 7 + 8?", options: ["14", "15", "16", "17"], correct: 1},
+                        {q: "What is 9 × 3?", options: ["24", "26", "27", "29"], correct: 2},
+                        {q: "What is 20 - 7?", options: ["12", "13", "14", "15"], correct: 1},
+                        {q: "What is 45 ÷ 9?", options: ["4", "5", "6", "7"], correct: 1},
+                        {q: "What is 6 + 6 + 6?", options: ["16", "17", "18", "19"], correct: 2}
+                    ]
+                },
+                reading: {
+                    questions: [
+                        {q: "What is the opposite of 'hot'?", options: ["Warm", "Cool", "Cold", "Freezing"], correct: 2},
+                        {q: "Which word rhymes with 'cat'?", options: ["Dog", "Hat", "Fish", "Bird"], correct: 1},
+                        {q: "What does 'gigantic' mean?", options: ["Tiny", "Small", "Medium", "Very large"], correct: 3},
+                        {q: "Which is a complete sentence?", options: ["Running fast", "The dog barks", "Very happy", "In the park"], correct: 1}
+                    ]
+                },
+                science: {
+                    questions: [
+                        {q: "What do plants need to grow?", options: ["Only water", "Only sunlight", "Water and sunlight", "Only soil"], correct: 2},
+                        {q: "How many legs does a spider have?", options: ["6", "8", "10", "12"], correct: 1},
+                        {q: "What is the center of our solar system?", options: ["Earth", "Moon", "Sun", "Mars"], correct: 2},
+                        {q: "What do we breathe in?", options: ["Carbon dioxide", "Oxygen", "Nitrogen", "Water"], correct: 1}
+                    ]
+                }
+            };
+            
+            currentQuiz = quizData[topic];
+            if (!currentQuiz) return;
+            
+            currentQuestionIndex = 0;
+            quizScore = 0;
+            
+            document.getElementById('quizStart').style.display = 'none';
+            document.getElementById('quizArea').style.display = 'block';
+            
+            showQuestion();
+        }
+
+        function showQuestion() {
+            if (currentQuestionIndex >= currentQuiz.questions.length) {
+                showQuizResults();
+                return;
+            }
+            
+            const question = currentQuiz.questions[currentQuestionIndex];
+            document.getElementById('questionText').textContent = `Question ${currentQuestionIndex + 1}: ${question.q}`;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.textContent = option;
+                optionDiv.addEventListener('click', () => selectOption(index, optionDiv));
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            document.getElementById('nextBtn').style.display = 'none';
+        }
+
+        function selectOption(selectedIndex, optionElement) {
+            // Remove previous selections
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+                opt.style.pointerEvents = 'none';
+            });
+            
+            // Mark selected option
+            optionElement.classList.add('selected');
+            
+            // Check if correct
+            const question = currentQuiz.questions[currentQuestionIndex];
+            if (selectedIndex === question.correct) {
+                quizScore++;
+                optionElement.style.background = '#4CAF50';
+                optionElement.style.color = 'white';
+                addPoints(25, 'quiz');
+            } else {
+                optionElement.style.background = '#f44336';
+                optionElement.style.color = 'white';
+                // Show correct answer
+                document.querySelectorAll('.option')[question.correct].style.background = '#4CAF50';
+                document.querySelectorAll('.option')[question.correct].style.color = 'white';
+            }
+            
+            // Show next button
+            document.getElementById('nextBtn').style.display = 'block';
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            showQuestion();
+        }
+
+        function showQuizResults() {
+            const percentage = Math.round((quizScore / currentQuiz.questions.length) * 100);
+            
+            document.getElementById('quizResult').innerHTML = `
+                <div style="text-align: center; padding: 2rem; background: rgba(255,255,255,0.9); border-radius: 15px;">
+                    <h3>Quiz Complete! 🎉</h3>
+                    <p style="font-size: 1.5rem; margin: 1rem 0;">Score: ${quizScore}/${currentQuiz.questions.length} (${percentage}%)</p>
+                    <p style="margin-bottom: 2rem;">${percentage >= 70 ? 'Great job! 🌟' : 'Keep practicing! 📚'}</p>
+                    <button class="btn" onclick="restartQuiz()">Try Another Quiz</button>
+                </div>
+            `;
+            
+            document.getElementById('questionText').style.display = 'none';
+            document.getElementById('optionsContainer').style.display = 'none';
+            document.getElementById('nextBtn').style.display = 'none';
+            
+            // Completion bonus
+            if (percentage >= 80) {
+                addPoints(50, 'quiz-completion-bonus');
+            }
+        }
+
+        function restartQuiz() {
+            document.getElementById('quizStart').style.display = 'block';
+            document.getElementById('quizArea').style.display = 'none';
+            document.getElementById('questionText').style.display = 'block';
+            document.getElementById('optionsContainer').style.display = 'block';
+            document.getElementById('quizResult').innerHTML = '';
+        }
+
+        // ===== ENHANCED PROFILE PAGE =====
+        
+        function loadProfile() {
+            if (!currentUser) {
+                document.getElementById('profileContent').innerHTML = `
+                    <div style="text-align: center; padding: 2rem;">
+                        <p style="color: #666; font-size: 1.1rem; margin-bottom: 2rem;">Please log in to view your profile</p>
+                        <button class="btn" onclick="showPage('login')">Login to View Profile</button>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Update profile header
+            document.getElementById('profileAvatar').textContent = currentUser.firstName.charAt(0).toUpperCase();
+            document.getElementById('profileName').textContent = `${currentUser.firstName} ${currentUser.lastName}`;
+            document.getElementById('profileEmail').textContent = currentUser.email;
+            
+            // Generate profile content based on user type
+            let profileHTML = '';
+            
+            if (currentUser.type === 'child') {
+                profileHTML = `
+                    <div style="margin-bottom: 2rem;">
+                        <h3>👤 Basic Information</h3>
+                        <p><strong>Name:</strong> ${currentUser.firstName} ${currentUser.lastName}</p>
+                        <p><strong>Age:</strong> ${currentUser.age || 'Not specified'} years old</p>
+                        <p><strong>Account Type:</strong> Child Account</p>
+                        <p><strong>Parent Email:</strong> ${currentUser.parentEmail || 'Not specified'}</p>
+                        <p><strong>Member Since:</strong> ${new Date(currentUser.createdAt || Date.now()).toLocaleDateString()}</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 2rem;">
+                        <h3>🏆 Your Achievements</h3>
+                        <div class="stats-grid" style="margin: 1rem 0;">
+                            <div class="stat-box points-box">
+                                <div style="font-size: 1.5rem;">${currentUser.totalPoints || 0}</div>
+                                <div>Total Points</div>
+                            </div>
+                            <div class="stat-box level-box">
+                                <div style="font-size: 1.5rem;">${currentUser.level || 1}</div>
+                                <div>Current Level</div>
+                            </div>
+                            <div class="stat-box streak-box">
+                                <div style="font-size: 1.5rem;">${currentUser.streak || 0}</div>
+                                <div>Day Streak</div>
+                            </div>
+                            <div class="stat-box rank-box">
+                                <div style="font-size: 1.5rem;">${currentUser.gamesPlayed || 0}</div>
+                                <div>Games Played</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 2rem;">
+                        <h3>🎖️ Badges Collection</h3>
+                        <div class="badges" style="margin-top: 1rem;">
+                            ${(currentUser.badges || ['🌟 New Player']).map(badge => `<span class="badge">${badge}</span>`).join('')}
+                        </div>
+                        ${(currentUser.badges || []).length === 0 ? '<p style="color: #666; font-style: italic;">Play games to earn your first badge!</p>' : ''}
+                    </div>
+                    
+                    <div style="margin-bottom: 2rem;">
+                        <h3>📊 Learning Progress</h3>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: ${currentUser.progress || 0}%;"></div>
+                        </div>
+                        <p style="text-align: center; margin-top: 0.5rem;">Overall Progress: ${currentUser.progress || 0}%</p>
+                        
+                        <div style="margin-top: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 10px;">
+                            <h4>📈 Detailed Stats:</h4>
+                            <ul style="margin: 1rem 0; padding-left: 2rem;">
+                                <li>Word Games: ${Math.floor((currentUser.gamesPlayed || 0) * 0.3)} played</li>
+                                <li>Memory Games: ${Math.floor((currentUser.gamesPlayed || 0) * 0.25)} played</li>
+                                <li>Math Games: ${Math.floor((currentUser.gamesPlayed || 0) * 0.25)} played</li>
+                                <li>Reading Games: ${Math.floor((currentUser.gamesPlayed || 0) * 0.2)} played</li>
+                                <li>Quizzes Completed: ${currentUser.quizzesCompleted || 0}</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center;">
+                        <button class="btn" onclick="showPage('games')" style="margin: 0.5rem;">Play More Games</button>
+                        <button class="btn" onclick="showPage('quiz')" style="margin: 0.5rem;">Take a Quiz</button>
+                    </div>
+                `;
+            } else if (currentUser.type === 'parent') {
+                profileHTML = `
+                    <div style="margin-bottom: 2rem;">
+                        <h3>👤 Parent Account Information</h3>
+                        <p><strong>Name:</strong> ${currentUser.firstName} ${currentUser.lastName}</p>
+                        <p><strong>Account Type:</strong> Parent/Guardian Account</p>
+                        <p><strong>Member Since:</strong> ${new Date(currentUser.createdAt || Date.now()).toLocaleDateString()}</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 2rem;">
+                        <h3>👶 Children Overview</h3>
+                        <div style="padding: 1rem; background: #f8f9fa; border-radius: 10px;">
+                            <p>Monitor your children's learning progress and achievements.</p>
+                            <button class="btn" onclick="showPage('parentDashboard')" style="margin-top: 1rem;">View Parent Dashboard</button>
+                        </div>
+                    </div>
+                `;
+            } else if (currentUser.type === 'admin') {
+                profileHTML = `
+                    <div style="margin-bottom: 2rem;">
+                        <h3>👨‍💼 Administrator Account</h3>
+                        <p><strong>Name:</strong> ${currentUser.firstName} ${currentUser.lastName}</p>
+                        <p><strong>Account Type:</strong> System Administrator</p>
+                        <p><strong>Access Level:</strong> Full System Access</p>
+                        <p><strong>Member Since:</strong> ${new Date(currentUser.createdAt || Date.now()).toLocaleDateString()}</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 2rem;">
+                        <h3>🛠️ Admin Tools</h3>
+                        <div style="padding: 1rem; background: #f8f9fa; border-radius: 10px;">
+                            <p>Manage users, content, and system operations.</p>
+                            <button class="btn" onclick="showPage('adminPanel')" style="margin-top: 1rem;">Access Admin Panel</button>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 2rem;">
+                        <h3>📊 System Overview</h3>
+                        <div class="stats-grid">
+                            <div class="stat-box points-box">
+                                <div style="font-size: 1.5rem;">${database.users.length}</div>
+                                <div>Total Users</div>
+                            </div>
+                            <div class="stat-box level-box">
+                                <div style="font-size: 1.5rem;">${database.users.filter(u => u.type === 'child').length}</div>
+                                <div>Child Users</div>
+                            </div>
+                            <div class="stat-box streak-box">
+                                <div style="font-size: 1.5rem;">${database.users.filter(u => u.status === 'active').length}</div>
+                                <div>Active Users</div>
+                            </div>
+                            <div class="stat-box rank-box">
+                                <div style="font-size: 1.5rem;">${database.users.reduce((sum, u) => sum + (u.totalPoints || 0), 0)}</div>
+                                <div>Total Points</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('profileContent').innerHTML = profileHTML;
+        }
+
+        // ===== UTILITY FUNCTIONS =====
+        
+        function showGame(gameId) {
+            document.getElementById('gameArea').style.display = 'block';
+            document.querySelectorAll('#gameArea > div').forEach(div => div.style.display = 'none');
+            document.getElementById(gameId).style.display = 'block';
+        }
+
+        function hideGame() {
+            document.getElementById('gameArea').style.display = 'none';
+            gameState.currentGame = null;
+            gameState.gameData = {};
+        }
+
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                
+                // Update navigation
+                updateNavigation();
+                
+                // Load page-specific content
+                switch(pageId) {
+                    case 'dashboard':
+                        if (currentUser) loadDashboard();
+                        break;
+                    case 'parentDashboard':
+                        if (currentUser && currentUser.type === 'parent') loadParentDashboard();
+                        break;
+                    case 'adminPanel':
+                        if (currentUser && currentUser.type === 'admin') loadAdminPanel();
+                        break;
+                    case 'profile':
+                        loadProfile();
+                        break;
+                    case 'games':
+                        updatePointsDisplay();
+                        break;
+                    case 'leaderboard':
+                        updateLeaderboard();
+                        break;
+                }
+            }
+        }
+
+        function updateNavigation() {
+            const navMenu = document.getElementById('navMenu');
+            if (currentUser) {
+                let dashboardLink = '';
+                switch(currentUser.type) {
+                    case 'child':
+                        dashboardLink = '<li class="nav-item"><a href="#" onclick="showPage(\'dashboard\')">Dashboard</a></li>';
+                        break;
+                    case 'parent':
+                        dashboardLink = '<li class="nav-item"><a href="#" onclick="showPage(\'parentDashboard\')">Parent Dashboard</a></li>';
+                        break;
+                    case 'admin':
+                        dashboardLink = '<li class="nav-item"><a href="#" onclick="showPage(\'adminPanel\')">Admin Panel</a></li>';
+                        break;
+                }
+                
+                navMenu.innerHTML = `
+                    <li class="nav-item"><a href="#" onclick="showPage('home')">Home</a></li>
+                    ${dashboardLink}
+                    <li class="nav-item"><a href="#" onclick="showPage('games')">Games</a></li>
+                    <li class="nav-item"><a href="#" onclick="showPage('quiz')">Quiz</a></li>
+                    <li class="nav-item"><a href="#" onclick="showPage('leaderboard')">Leaderboard</a></li>
+                    <li class="nav-item"><a href="#" onclick="showPage('profile')">Profile</a></li>
+                    <li class="nav-item"><a href="#" onclick="logout()">Logout (${currentUser.firstName})</a></li>
+                `;
+            } else {
+                navMenu.innerHTML = `
+                    <li class="nav-item"><a href="#" onclick="showPage('home')">Home</a></li>
+                    <li class="nav-item"><a href="#" onclick="showPage('games')">Games</a></li>
+                    <li class="nav-item"><a href="#" onclick="showPage('quiz')">Quiz</a></li>
+                    <li class="nav-item"><a href="#" onclick="showPage('leaderboard')">Leaderboard</a></li>
+                    <li class="nav-item"><a href="#" onclick="showPage('login')">Login</a></li>
+                    <li class="nav-item"><a href="#" onclick="showPage('register')">Register</a></li>
+                `;
+            }
+        }
+
+        // ===== INITIALIZATION AND DEMO DATA =====
+        
+        function initializeDemoData() {
+            // Check if we already have data
+            if (database.users.length === 0) {
+                const demoUsers = [
+                    {
+                        id: 1,
+                        firstName: "Demo",
+                        lastName: "Child",
+                        email: "child@demo.com",
+                        password: "demo123",
+                        type: "child",
+                        age: 8,
+                        parentEmail: "parent@demo.com",
+                        status: "active",
+                        progress: 45,
+                        badges: ["🎯 First Game", "🌟 100 Points", "🔥 3-Day Streak"],
+                        gamesPlayed: 15,
+                        quizzesCompleted: 5,
+                        totalPoints: 275,
+                        level: 3,
+                        streak: 5,
+                        createdAt: new Date(Date.now() - 7*24*60*60*1000).toISOString(),
+                        lastPlayDate: new Date().toDateString()
+                    },
+                    {
+                        id: 2,
+                        firstName: "Emma",
+                        lastName: "Wilson",
+                        email: "emma@demo.com",
+                        password: "demo123",
+                        type: "child",
+                        age: 10,
+                        parentEmail: "parent2@demo.com",
+                        status: "active",
+                        progress: 78,
+                        badges: ["🎯 First Game", "🌟 100 Points", "⭐ 500 Points", "🎮 Game Master", "🔥 3-Day Streak", "⚡ Week Warrior"],
+                        gamesPlayed: 32,
+                        quizzesCompleted: 12,
+                        totalPoints: 680,
+                        level: 7,
+                        streak: 8,
+                        createdAt: new Date(Date.now() - 14*24*60*60*1000).toISOString(),
+                        lastPlayDate: new Date().toDateString()
+                    },
+                    {
+                        id: 3,
+                        firstName: "Alex",
+                        lastName: "Johnson",
+                        email: "alex@demo.com",
+                        password: "demo123",
+                        type: "child",
+                        age: 9,
+                        parentEmail: "parent3@demo.com",
+                        status: "active",
+                        progress: 62,
+                        badges: ["🎯 First Game", "🌟 100 Points", "⭐ 500 Points", "🎮 Game Master"],
+                        gamesPlayed: 24,
+                        quizzesCompleted: 8,
+                        totalPoints: 520,
+                        level: 6,
+                        streak: 3,
+                        createdAt: new Date(Date.now() - 10*24*60*60*1000).toISOString(),
+                        lastPlayDate: new Date(Date.now() - 24*60*60*1000).toDateString()
+                    },
+                    {
+                        id: 4,
+                        firstName: "Demo",
+                        lastName: "Parent",
+                        email: "parent@demo.com",
+                        password: "parent123",
+                        type: "parent",
+                        children: [1],
+                        status: "active",
+                        createdAt: new Date(Date.now() - 7*24*60*60*1000).toISOString()
+                    },
+                    {
+                        id: 5,
+                        firstName: "Admin",
+                        lastName: "User",
+                        email: "admin@demo.com",
+                        password: "admin123",
+                        type: "admin",
+                        status: "active",
+                        createdAt: new Date(Date.now() - 30*24*60*60*1000).toISOString()
+                    }
+                ];
+                
+                database.users = demoUsers;
+                console.log('✅ Demo data initialized with', demoUsers.length, 'users');
+            }
+            
+            // Save initial data
+            saveToLocalStorage();
+        }
+
+        // ===== REGISTRATION AND LOGIN SYSTEM FIXES =====
+        
+        function toggleRegistrationFields() {
+            const userType = document.getElementById('userType').value;
+            const childFields = document.getElementById('childFields');
+            const adminFields = document.getElementById('adminFields');
+            
+            childFields.style.display = 'none';
+            adminFields.style.display = 'none';
+            
+            if (userType === 'child') {
+                childFields.style.display = 'block';
+            } else if (userType === 'admin') {
+                adminFields.style.display = 'block';
+            }
+        }
+
+        function registerUser(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const userData = Object.fromEntries(formData);
+            
+            // Clear previous errors
+            document.querySelectorAll('.error').forEach(error => error.textContent = '');
+            
+            // Basic validation
+            let hasErrors = false;
+            
+            if (!userData.userType) {
+                document.getElementById('userTypeError').textContent = 'Please select an account type';
+                hasErrors = true;
+            }
+            
+            if (!userData.firstName.trim()) {
+                document.getElementById('firstNameError').textContent = 'First name is required';
+                hasErrors = true;
+            }
+            
+            if (!userData.lastName.trim()) {
+                document.getElementById('lastNameError').textContent = 'Last name is required';
+                hasErrors = true;
+            }
+            
+            if (!userData.email.trim() || !userData.email.includes('@')) {
+                document.getElementById('emailError').textContent = 'Valid email address is required';
+                hasErrors = true;
+            }
+            
+            if (!userData.password || userData.password.length < 6) {
+                document.getElementById('passwordError').textContent = 'Password must be at least 6 characters';
+                hasErrors = true;
+            }
+            
+            // Check if email already exists
+            if (database.users.some(u => u.email === userData.email)) {
+                document.getElementById('emailError').textContent = 'This email is already registered';
+                hasErrors = true;
+            }
+            
+            // Type-specific validation
+            if (userData.userType === 'child') {
+                if (!userData.age || userData.age < 5 || userData.age > 12) {
+                    document.getElementById('ageError').textContent = 'Age must be between 5 and 12';
+                    hasErrors = true;
+                }
+                
+                if (!userData.parentEmail.trim() || !userData.parentEmail.includes('@')) {
+                    document.getElementById('parentEmailError').textContent = 'Valid parent email is required';
+                    hasErrors = true;
+                }
+            }
+            
+            if (userData.userType === 'admin' && userData.adminCode !== 'ADMIN2025') {
+                document.getElementById('adminCodeError').textContent = 'Invalid admin code';
+                hasErrors = true;
+            }
+            
+            if (hasErrors) return false;
+            
+            // Create new user
+            const newUser = {
+                id: database.users.length + 1,
+                firstName: userData.firstName.trim(),
+                lastName: userData.lastName.trim(),
+                email: userData.email.toLowerCase().trim(),
+                password: userData.password,
+                type: userData.userType,
+                status: 'active',
+                progress: 0,
+                badges: [],
+                gamesPlayed: 0,
+                quizzesCompleted: 0,
+                totalPoints: 0,
+                level: 1,
+                streak: 0,
+                createdAt: new Date().toISOString()
+            };
+            
+            // Add type-specific fields
+            if (userData.userType === 'child') {
+                newUser.age = parseInt(userData.age);
+                newUser.parentEmail = userData.parentEmail.toLowerCase().trim();
+            }
+            
+            if (userData.userType === 'parent') {
+                newUser.children = [];
+            }
+            
+            // Add to database
+            database.users.push(newUser);
+            saveToLocalStorage();
+            
+            // Clear form
+            event.target.reset();
+            document.getElementById('childFields').style.display = 'none';
+            document.getElementById('adminFields').style.display = 'none';
+            
+            alert(`Registration successful! Welcome ${newUser.firstName}! You can now login with your credentials.`);
+            showPage('login');
+            
+            // Pre-fill login form
+            setTimeout(() => {
+                document.getElementById('loginEmail').value = newUser.email;
+            }, 100);
+            
+            return false;
+        }
+
+        function loginUser(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const email = formData.get('email');
+            const password = formData.get('password');
+            
+            if (!email || !password) {
+                alert('Please enter both email and password');
+                return;
+            }
+            
+            // Find user in database
+            const user = database.users.find(u => u.email === email && u.password === password && u.status === 'active');
+            
+            if (user) {
+                currentUser = user;
+                saveToLocalStorage();
+                
+                // Clear form
+                event.target.reset();
+                
+                // Update displays
+                updatePointsDisplay();
+                updateNavigation();
+                
+                // Redirect based on user type
+                switch(user.type) {
+                    case 'child':
+                        showPage('dashboard');
+                        break;
+                    case 'parent':
+                        showPage('parentDashboard');
+                        break;
+                    case 'admin':
+                        showPage('adminPanel');
+                        break;
+                    default:
+                        showPage('dashboard');
+                }
+                
+                alert(`Welcome back, ${user.firstName}!`);
+            } else {
+                alert('Invalid email or password. Try the demo accounts:\n• Child: child@demo.com / demo123\n• Parent: parent@demo.com / parent123\n• Admin: admin@demo.com / admin123');
+            }
+        }
+
+        function quickLogin(userType) {
+            const demoAccounts = {
+                'child': { email: 'child@demo.com', password: 'demo123' },
+                'parent': { email: 'parent@demo.com', password: 'parent123' },
+                'admin': { email: 'admin@demo.com', password: 'admin123' }
+            };
+            
+            const account = demoAccounts[userType];
+            if (account) {
+                document.getElementById('loginEmail').value = account.email;
+                document.getElementById('loginPassword').value = account.password;
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            gameState = { currentGame: null, gameData: {}, pointsEarned: 0 };
+            saveToLocalStorage();
+            updateNavigation();
+            updatePointsDisplay();
+            showPage('home');
+            alert('You have been logged out successfully');
+        }
+
+        function fillChildDemo() {
+            document.getElementById('userType').value = 'child';
+            toggleRegistrationFields();
+            
+            setTimeout(() => {
+                document.getElementById('regFirstName').value = 'TestChild';
+                document.getElementById('regLastName').value = 'Demo';
+                document.getElementById('regEmail').value = 'testchild' + Date.now() + '@example.com';
+                document.getElementById('regPassword').value = 'test123';
+                document.getElementById('childAge').value = '8';
+                document.getElementById('parentEmail').value = 'parent@example.com';
+                
+                alert('Demo child data filled! Click "Create Account" to register.');
+            }, 200);
+        }
+
+        function testDirectRegistration() {
+            const testUser = {
+                id: database.users.length + 1,
+                firstName: 'DirectTest',
+                lastName: 'User',
+                email: 'directtest' + Date.now() + '@example.com',
+                password: 'test123',
+                type: 'child',
+                age: 9,
+                parentEmail: 'parent@example.com',
+                status: 'active',
+                progress: 0,
+                badges: [],
+                gamesPlayed: 0,
+                quizzesCompleted: 0,
+                totalPoints: 0,
+                level: 1,
+                streak: 0,
+                createdAt: new Date().toISOString()
+            };
+            
+            database.users.push(testUser);
+            saveToLocalStorage();
+            
+            alert(`Direct test successful! User created:\nName: ${testUser.firstName} ${testUser.lastName}\nEmail: ${testUser.email}\nTotal users: ${database.users.length}`);
+            
+            showPage('login');
+            document.getElementById('loginEmail').value = testUser.email;
+            document.getElementById('loginPassword').value = testUser.password;
+        }
+
+        // ===== ADMIN PANEL FUNCTIONS =====
+        
+        function loadDashboard() {
+            if (!currentUser) return;
+            
+            document.getElementById('userName').textContent = currentUser.firstName;
+            document.getElementById('userProgress').style.width = (currentUser.progress || 0) + '%';
+            document.getElementById('progressText').textContent = (currentUser.progress || 0) + '%';
+            document.getElementById('gamesPlayed').textContent = currentUser.gamesPlayed || 0;
+            document.getElementById('quizzesCompleted').textContent = currentUser.quizzesCompleted || 0;
+            document.getElementById('totalPoints').textContent = currentUser.totalPoints || 0;
+            
+            // Load badges
+            const badgesContainer = document.getElementById('userBadges');
+            if (badgesContainer) {
+                badgesContainer.innerHTML = '';
+                (currentUser.badges || ['🌟 New Player']).forEach(badge => {
+                    const badgeElement = document.createElement('span');
+                    badgeElement.className = 'badge';
+                    badgeElement.textContent = badge;
+                    badgesContainer.appendChild(badgeElement);
+                });
+            }
+        }
+
+        function loadParentDashboard() {
+            if (!currentUser || currentUser.type !== 'parent') return;
+            
+            // Find all children belonging to this parent
+            const myChildren = database.users.filter(user => 
+                user.type === 'child' && 
+                user.parentEmail === currentUser.email &&
+                user.status === 'active'
+            );
+            
+            // Update child selector
+            const childSelector = document.getElementById('childSelector');
+            if (childSelector) {
+                childSelector.innerHTML = '';
+                
+                if (myChildren.length === 0) {
+                    childSelector.innerHTML = '<option value="">No children found</option>';
+                    loadEmptyChildData();
+                } else {
+                    myChildren.forEach(child => {
+                        const option = document.createElement('option');
+                        option.value = child.id;
+                        option.textContent = `${child.firstName} ${child.lastName} (Age ${child.age})`;
+                        childSelector.appendChild(option);
+                    });
+                    
+                    // Load data for first child by default
+                    loadChildProgress(myChildren[0].id);
+                }
+            }
+        }
+
+        function loadChildProgress(childId = null) {
+            if (!currentUser || currentUser.type !== 'parent') return;
+            
+            // Get child ID from selector if not provided
+            if (!childId) {
+                const childSelector = document.getElementById('childSelector');
+                childId = childSelector ? parseInt(childSelector.value) : null;
+            }
+            
+            if (!childId) return;
+            
+            // Find the specific child (security check - only allow parent's children)
+            const child = database.users.find(user => 
+                user.id === childId && 
+                user.type === 'child' && 
+                user.parentEmail === currentUser.email
+            );
+            
+            if (!child) {
+                loadEmptyChildData();
+                return;
+            }
+            
+            // Update progress display
+            const progressBar = document.querySelector('#parentDashboard .progress');
+            const progressText = document.querySelector('#parentDashboard .sidebar p');
+            
+            if (progressBar && progressText) {
+                progressBar.style.width = (child.progress || 0) + '%';
+                progressText.textContent = `Overall Progress: ${child.progress || 0}%`;
+            }
+            
+            // Update main content with detailed child data
+            const mainContent = document.querySelector('#parentDashboard .main-content');
+            if (mainContent) {
+                mainContent.innerHTML = `
+                    <h3>📊 ${child.firstName}'s Learning Insights & Reports</h3>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 2rem 0;">
+                        <div class="feature-card">
+                            <h4>🎯 Current Statistics</h4>
+                            <div style="text-align: left;">
+                                <p><strong>Total Points:</strong> ${child.totalPoints || 0}</p>
+                                <p><strong>Current Level:</strong> ${child.level || 1}</p>
+                                <p><strong>Games Played:</strong> ${child.gamesPlayed || 0}</p>
+                                <p><strong>Quizzes Completed:</strong> ${child.quizzesCompleted || 0}</p>
+                                <p><strong>Current Streak:</strong> ${child.streak || 0} days</p>
+                                <p><strong>Last Active:</strong> ${child.lastPlayDate || 'Never'}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <h4>🏆 Achievements & Badges</h4>
+                            <div class="badges" style="margin-top: 1rem;">
+                                ${(child.badges || ['🌟 New Player']).map(badge => `<span class="badge">${badge}</span>`).join('')}
+                            </div>
+                            ${(child.badges || []).length === 0 ? '<p style="color: #666; font-style: italic; margin-top: 1rem;">No badges earned yet</p>' : ''}
+                        </div>
+                        
+                        <div class="feature-card">
+                            <h4>📈 Learning Progress</h4>
+                            <div style="margin: 1rem 0;">
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: ${child.progress || 0}%;"></div>
+                                </div>
+                                <p style="text-align: center; margin-top: 0.5rem;">Progress: ${child.progress || 0}%</p>
+                            </div>
+                            <div style="text-align: left; font-size: 0.9rem;">
+                                <p><strong>Estimated Skill Levels:</strong></p>
+                                <p>📝 Reading: ${calculateSkillLevel(child, 'reading')}%</p>
+                                <p>🔢 Math: ${calculateSkillLevel(child, 'math')}%</p>
+                                <p>🧠 Memory: ${calculateSkillLevel(child, 'memory')}%</p>
+                                <p>📚 General: ${calculateSkillLevel(child, 'general')}%</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <h4>⏱️ Recent Activity</h4>
+                            <div style="text-align: left;">
+                                ${generateActivityLog(child)}
+                            </div>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <h4>📊 Performance Overview</h4>
+                            <div style="text-align: left;">
+                                <p><strong>Accuracy Rate:</strong> ${calculateAccuracyRate(child)}%</p>
+                                <p><strong>Favorite Activity:</strong> ${getFavoriteActivity(child)}</p>
+                                <p><strong>Improvement Areas:</strong> ${getImprovementAreas(child)}</p>
+                                <p><strong>Next Goal:</strong> ${getNextGoal(child)}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <h4>🎯 Recommendations</h4>
+                            <div style="text-align: left;">
+                                ${generateRecommendations(child)}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(255,255,255,0.9); border-radius: 15px; border-left: 4px solid #ff6b6b;">
+                        <h4>👨‍👩‍👧‍👦 Parental Controls & Settings</h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                            <button class="btn" onclick="setStudyGoals(${child.id})" style="padding: 0.8rem;">Set Study Goals</button>
+                            <button class="btn" onclick="viewDetailedReport(${child.id})" style="padding: 0.8rem;">Detailed Report</button>
+                            <button class="btn" onclick="setPlaytimeLimit(${child.id})" style="padding: 0.8rem;">Set Time Limits</button>
+                            <button class="btn" onclick="downloadProgress(${child.id})" style="padding: 0.8rem;">Download Report</button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function loadEmptyChildData() {
+            const mainContent = document.querySelector('#parentDashboard .main-content');
+            if (mainContent) {
+                mainContent.innerHTML = `
+                    <div style="text-align: center; padding: 3rem;">
+                        <h3>👶 No Children Found</h3>
+                        <p style="color: #666; margin: 1rem 0;">You don't have any child accounts linked to your parent account yet.</p>
+                        <p style="color: #666; margin-bottom: 2rem;">When children register with your email address as their parent email, they will appear here.</p>
+                        
+                        <div style="background: #f8f9fa; padding: 2rem; border-radius: 15px; margin: 2rem 0;">
+                            <h4>📝 How to Add Children:</h4>
+                            <ol style="text-align: left; max-width: 400px; margin: 1rem auto;">
+                                <li>Have your child create a new account</li>
+                                <li>Select "Child (5-12 years)" as account type</li>
+                                <li>Enter your email (${currentUser.email}) as the parent email</li>
+                                <li>Complete the registration</li>
+                                <li>Your child will then appear in this dashboard</li>
+                            </ol>
+                        </div>
+                        
+                        <button class="btn" onclick="showPage('register')" style="margin-top: 1rem;">Help Child Register</button>
+                    </div>
+                `;
+            }
+            
+            // Update progress display for empty state
+            const progressBar = document.querySelector('#parentDashboard .progress');
+            const progressText = document.querySelector('#parentDashboard .sidebar p');
+            
+            if (progressBar && progressText) {
+                progressBar.style.width = '0%';
+                progressText.textContent = 'No child selected';
+            }
+        }
+
+        // Helper functions for parent dashboard analytics
+        function calculateSkillLevel(child, skillType) {
+            const baseProgress = child.progress || 0;
+            const gamesPlayed = child.gamesPlayed || 0;
+            
+            // Simulate different skill levels based on activity
+            switch(skillType) {
+                case 'reading':
+                    return Math.min(Math.round(baseProgress * 0.9 + (gamesPlayed * 2)), 100);
+                case 'math':
+                    return Math.min(Math.round(baseProgress * 1.1 + (gamesPlayed * 1.5)), 100);
+                case 'memory':
+                    return Math.min(Math.round(baseProgress * 0.8 + (gamesPlayed * 3)), 100);
+                case 'general':
+                    return Math.round(baseProgress);
+                default:
+                    return Math.round(baseProgress);
+            }
+        }
+
+        function generateActivityLog(child) {
+            const activities = [];
+            const today = new Date();
+            
+            if (child.lastPlayDate === today.toDateString()) {
+                activities.push(`<p>✅ Played games today</p>`);
+            } else if (child.lastPlayDate) {
+                const daysSince = Math.floor((today - new Date(child.lastPlayDate)) / (1000 * 60 * 60 * 24));
+                activities.push(`<p>⏰ Last active ${daysSince} day${daysSince === 1 ? '' : 's'} ago</p>`);
+            } else {
+                activities.push(`<p>❓ No recent activity</p>`);
+            }
+            
+            if ((child.totalPoints || 0) > 0) {
+                activities.push(`<p>🎯 Earned ${child.totalPoints} total points</p>`);
+            }
+            
+            if ((child.streak || 0) > 0) {
+                activities.push(`<p>🔥 Current streak: ${child.streak} days</p>`);
+            }
+            
+            if (activities.length === 0) {
+                return `<p style="color: #666; font-style: italic;">No activity recorded yet</p>`;
+            }
+            
+            return activities.join('');
+        }
+
+        function calculateAccuracyRate(child) {
+            // Simulate accuracy based on points vs games played
+            if (!child.gamesPlayed || child.gamesPlayed === 0) return 0;
+            
+            const averagePointsPerGame = (child.totalPoints || 0) / child.gamesPlayed;
+            const maxPossibleAverage = 20; // Assuming max 20 points per game on average
+            
+            return Math.min(Math.round((averagePointsPerGame / maxPossibleAverage) * 100), 100);
+        }
+
+        function getFavoriteActivity(child) {
+            // Simulate based on activity level
+            if ((child.gamesPlayed || 0) === 0) return 'None yet';
+            
+            const activities = ['Word Games', 'Math Problems', 'Memory Games', 'Reading Quests', 'Quizzes'];
+            return activities[Math.floor(Math.random() * activities.length)];
+        }
+
+        function getImprovementAreas(child) {
+            const areas = [];
+            
+            if ((child.streak || 0) < 3) areas.push('Daily Practice');
+            if ((child.quizzesCompleted || 0) < 3) areas.push('Quiz Taking');
+            if ((child.totalPoints || 0) < 100) areas.push('Game Completion');
+            
+            return areas.length > 0 ? areas.join(', ') : 'Great progress overall!';
+        }
+
+        function getNextGoal(child) {
+            const totalPoints = child.totalPoints || 0;
+            const level = child.level || 1;
+            const streak = child.streak || 0;
+            
+            if (totalPoints < 100) return 'Reach 100 points';
+            if (level < 3) return 'Reach Level 3';
+            if (streak < 7) return 'Build a 7-day streak';
+            if (totalPoints < 500) return 'Earn 500 total points';
+            
+            return 'Keep up the excellent work!';
+        }
+
+        function generateRecommendations(child) {
+            const recommendations = [];
+            const totalPoints = child.totalPoints || 0;
+            const gamesPlayed = child.gamesPlayed || 0;
+            const streak = child.streak || 0;
+            
+            if (gamesPlayed === 0) {
+                recommendations.push(`<p>🎮 Encourage ${child.firstName} to try their first game!</p>`);
+            } else if (gamesPlayed < 5) {
+                recommendations.push(`<p>🎯 Try different types of games for variety</p>`);
+            }
+            
+            if (streak === 0) {
+                recommendations.push(`<p>📅 Establish a daily learning routine</p>`);
+            } else if (streak < 3) {
+                recommendations.push(`<p>🔥 Work on building a consistent streak</p>`);
+            }
+            
+            if (totalPoints < 50) {
+                recommendations.push(`<p>⭐ Focus on completing games for more points</p>`);
+            }
+            
+            if ((child.quizzesCompleted || 0) === 0) {
+                recommendations.push(`<p>📝 Try taking quizzes to test knowledge</p>`);
+            }
+            
+            if (recommendations.length === 0) {
+                recommendations.push(`<p>🌟 ${child.firstName} is doing great! Keep encouraging regular practice.</p>`);
+            }
+            
+            return recommendations.join('');
+        }
+
+        // Parent control functions
+        function setStudyGoals(childId) {
+            const child = database.users.find(u => u.id === childId);
+            if (!child) return;
+            
+            const goals = prompt(`Set study goals for ${child.firstName}:\n\nCurrent goals:\n• Daily games: 2\n• Weekly quizzes: 3\n• Points target: 50/week\n\nEnter new daily game goal (1-10):`);
+            
+            if (goals && !isNaN(goals) && goals >= 1 && goals <= 10) {
+                // Save goal to child's data
+                child.studyGoals = child.studyGoals || {};
+                child.studyGoals.dailyGames = parseInt(goals);
+                child.studyGoals.setBy = currentUser.email;
+                child.studyGoals.setDate = new Date().toISOString();
+                
+                saveToLocalStorage();
+                alert(`Study goal set! ${child.firstName} should play ${goals} games daily.`);
+                loadChildProgress(childId);
+            }
+        }
+
+        function viewDetailedReport(childId) {
+            const child = database.users.find(u => u.id === childId);
+            if (!child) return;
+            
+            const report = `
+📊 DETAILED PROGRESS REPORT
+Child: ${child.firstName} ${child.lastName}
+Age: ${child.age} years
+Report Date: ${new Date().toLocaleDateString()}
+
+PERFORMANCE SUMMARY:
+• Total Points: ${child.totalPoints || 0}
+• Current Level: ${child.level || 1}
+• Games Played: ${child.gamesPlayed || 0}
+• Quizzes Completed: ${child.quizzesCompleted || 0}
+• Current Streak: ${child.streak || 0} days
+• Overall Progress: ${child.progress || 0}%
+
+SKILL LEVELS:
+• Reading: ${calculateSkillLevel(child, 'reading')}%
+• Math: ${calculateSkillLevel(child, 'math')}%
+• Memory: ${calculateSkillLevel(child, 'memory')}%
+• General: ${calculateSkillLevel(child, 'general')}%
+
+ACHIEVEMENTS:
+${(child.badges || ['None yet']).join('\n')}
+
+RECOMMENDATIONS:
+${getNextGoal(child)}
+
+Last Active: ${child.lastPlayDate || 'Never'}
+Account Created: ${new Date(child.createdAt).toLocaleDateString()}
+            `;
+            
+            alert(report);
+        }
+
+        function setPlaytimeLimit(childId) {
+            const child = database.users.find(u => u.id === childId);
+            if (!child) return;
+            
+            const limit = prompt(`Set daily playtime limit for ${child.firstName}:\n\nCurrent limit: None set\n\nEnter minutes per day (15-120):`);
+            
+            if (limit && !isNaN(limit) && limit >= 15 && limit <= 120) {
+                child.playtimeLimit = parseInt(limit);
+                child.limitSetBy = currentUser.email;
+                child.limitSetDate = new Date().toISOString();
+                
+                saveToLocalStorage();
+                alert(`Playtime limit set to ${limit} minutes per day for ${child.firstName}.`);
+            }
+        }
+
+        function downloadProgress(childId) {
+            const child = database.users.find(u => u.id === childId);
+            if (!child) return;
+            
+            const progressData = {
+                childInfo: {
+                    name: `${child.firstName} ${child.lastName}`,
+                    age: child.age,
+                    email: child.email
+                },
+                statistics: {
+                    totalPoints: child.totalPoints || 0,
+                    level: child.level || 1,
+                    gamesPlayed: child.gamesPlayed || 0,
+                    quizzesCompleted: child.quizzesCompleted || 0,
+                    streak: child.streak || 0,
+                    progress: child.progress || 0
+                },
+                skillLevels: {
+                    reading: calculateSkillLevel(child, 'reading'),
+                    math: calculateSkillLevel(child, 'math'),
+                    memory: calculateSkillLevel(child, 'memory'),
+                    general: calculateSkillLevel(child, 'general')
+                },
+                badges: child.badges || [],
+                goals: child.studyGoals || {},
+                lastActive: child.lastPlayDate || 'Never',
+                reportGenerated: new Date().toISOString(),
+                generatedBy: currentUser.email
+            };
+            
+            const dataStr = JSON.stringify(progressData, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `${child.firstName}_progress_report.json`;
+            link.click();
+            
+            alert(`Progress report downloaded for ${child.firstName}!`);
+        }
+
+        function loadAdminPanel() {
+            if (!currentUser || currentUser.type !== 'admin') return;
+            
+            loadUserTable();
+            updateAdminStats();
+        }
+
+        function loadUserTable() {
+            const tbody = document.getElementById('userTableBody');
+            if (!tbody) return;
+            
+            tbody.innerHTML = '';
+            
+            database.users.forEach(user => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${user.id}</td>
+                    <td>${user.firstName} ${user.lastName}</td>
+                    <td>${user.email}</td>
+                    <td>${user.type}</td>
+                    <td>${user.totalPoints || 0}</td>
+                    <td>${user.status}</td>
+                    <td>
+                        <button onclick="editUser(${user.id})" style="margin-right: 0.5rem; padding: 0.25rem 0.5rem; border: none; background: #007bff; color: white; border-radius: 3px;">Edit</button>
+                        <button onclick="deleteUser(${user.id})" style="padding: 0.25rem 0.5rem; border: none; background: #dc3545; color: white; border-radius: 3px;">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function showAdminTab(tabName) {
+            // Hide all admin content
+            document.querySelectorAll('.admin-content').forEach(content => content.style.display = 'none');
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected content and activate tab
+            const contentId = 'admin' + tabName.charAt(0).toUpperCase() + tabName.slice(1);
+            const contentElement = document.getElementById(contentId);
+            if (contentElement) {
+                contentElement.style.display = 'block';
+            }
+            
+            // Find and activate the clicked tab
+            event.target.classList.add('active');
+        }
+
+        function editUser(userId) {
+            const user = database.users.find(u => u.id === userId);
+            if (user) {
+                const newStatus = user.status === 'active' ? 'inactive' : 'active';
+                user.status = newStatus;
+                saveToLocalStorage();
+                loadUserTable();
+                alert(`User status updated to ${newStatus}`);
+            }
+        }
+
+        function deleteUser(userId) {
+            if (confirm('Are you sure you want to delete this user?')) {
+                database.users = database.users.filter(u => u.id !== userId);
+                saveToLocalStorage();
+                loadUserTable();
+                updateAdminStats();
+                alert('User deleted successfully');
+            }
+        }
+
+        function updateAdminStats() {
+            const totalUsersElement = document.getElementById('totalUsers');
+            const activeUsersElement = document.getElementById('activeUsers');
+            const gamesPlayedTodayElement = document.getElementById('gamesPlayedToday');
+            
+            if (totalUsersElement) totalUsersElement.textContent = database.users.length;
+            if (activeUsersElement) activeUsersElement.textContent = database.users.filter(u => u.status === 'active').length;
+            if (gamesPlayedTodayElement) gamesPlayedTodayElement.textContent = database.users.reduce((sum, u) => sum + (u.gamesPlayed || 0), 0);
+        }
+
+        function exportData() {
+            const dataStr = JSON.stringify(database, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'kidslearn_data_export.json';
+            link.click();
+            alert('Data exported successfully!');
+        }
+
+        function backupDatabase() {
+            saveToLocalStorage();
+            alert('Database backup completed successfully!');
+        }
+
+        function clearTempData() {
+            if (confirm('Are you sure you want to clear temporary data?')) {
+                database.gameResults = [];
+                database.quizResults = [];
+                saveToLocalStorage();
+                alert('Temporary data cleared successfully!');
+            }
+        }
+
+        function generateReport() {
+            const report = {
+                totalUsers: database.users.length,
+                activeUsers: database.users.filter(u => u.status === 'active').length,
+                childUsers: database.users.filter(u => u.type === 'child').length,
+                parentUsers: database.users.filter(u => u.type === 'parent').length,
+                adminUsers: database.users.filter(u => u.type === 'admin').length,
+                totalPoints: database.users.reduce((sum, u) => sum + (u.totalPoints || 0), 0),
+                totalGamesPlayed: database.users.reduce((sum, u) => sum + (u.gamesPlayed || 0), 0),
+                timestamp: new Date().toISOString()
+            };
+            
+            const reportStr = JSON.stringify(report, null, 2);
+            const reportBlob = new Blob([reportStr], {type: 'application/json'});
+            const url = URL.createObjectURL(reportBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'system_report.json';
+            link.click();
+            alert('System report generated and downloaded!');
+        }
+
+        // ===== INITIALIZATION =====
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 KidsLearn Platform Initializing...');
+            
+            // Load existing data or initialize demo data
+            const dataLoaded = loadFromLocalStorage();
+            if (!dataLoaded || database.users.length === 0) {
+                initializeDemoData();
+            }
+            
+            // Initialize displays
+            updateNavigation();
+            updatePointsDisplay();
+            updateLeaderboard();
+            
+            // Show home page
+            showPage('home');
+            
+            console.log('✅ Platform initialized successfully!');
+            console.log('📊 Total users:', database.users.length);
+            console.log('🎮 Points system: ACTIVE');
+            console.log('💾 Data persistence: ENABLED');
+            console.log('👤 Profile system: READY');
+        });
+
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Alt + H for Home
+            if (e.altKey && e.key === 'h') {
+                e.preventDefault();
+                showPage('home');
+            }
+            
+            // Alt + G for Games
+            if (e.altKey && e.key === 'g') {
+                e.preventDefault();
+                showPage('games');
+            }
+            
+            // Alt + P for Profile (if logged in)
+            if (e.altKey && e.key === 'p' && currentUser) {
+                e.preventDefault();
+                showPage('profile');
+            }
+            
+            // Alt + L for Leaderboard
+            if (e.altKey && e.key === 'l') {
+                e.preventDefault();
+                showPage('leaderboard');
+            }
+        });
+
+        console.log('🎉 KidsLearn Enhanced Platform Loaded!');
+        console.log('✅ Features Active:');
+        console.log('  • localStorage Data Persistence');
+        console.log('  • Interactive Points & Ranking System');
+        console.log('  • Complete Profile Pages');
+        console.log('  • Auto-save every 30 seconds');
+        console.log('  • Badge & Achievement System');
+        console.log('  • Leaderboard with Real Rankings');
+        console.log('  • All CRUD operations persist');
+    </script>
+</body>
+</html>
